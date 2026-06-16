@@ -25,9 +25,7 @@ function Homepage() {
 
   return (
     <main className="homepage-container">
-      {/* The duplicate hero-banner section has been removed from here */}
       
-      {/* Main Specials Content Display */}
       <section className="specials-section">
         <h3>Specials</h3>
         
