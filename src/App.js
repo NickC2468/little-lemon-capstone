@@ -1,24 +1,33 @@
-import logo from './logo.svg';
+import React from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import Nav from './components/Nav';
+import Footer from './components/Footer';
+import Homepage from './pages/Homepage';
+import Menu from './pages/Menu';
+import About from './pages/About';
+import BookingPage from './pages/BookingPage';
 import './App.css';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <BrowserRouter>
+      <Nav />
+      
+      {/* Brand banner displayed consistently beneath navigation */}
+      <section className="hero-banner">
+        <h1>Little Lemon</h1>
+        <h2>Chicago</h2>
+      </section>
+
+      <Routes>
+        <Route path="/" element={<Homepage />} />
+        <Route path="/menu" element={<Menu />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/booking" element={<BookingPage />} />
+      </Routes>
+      
+      <Footer />
+    </BrowserRouter>
   );
 }
 

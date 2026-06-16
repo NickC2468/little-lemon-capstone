@@ -1,38 +1,191 @@
-.App {
+/* Core Palette from your blueprints */
+:root {
+  --brand-green: #3E5632;
+  --light-green: #B7CFAA;
+  --brand-yellow: #F4CE14;
+  --card-bg: #EDEFEE;
+  --text-dark: #333333;
+}
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+  color: var(--text-dark);
+}
+
+/* Green Header Banner */
+.hero-banner {
+  background-color: var(--brand-green);
+  color: #ffffff;
+  padding: 2rem;
+  text-align: left;
+}
+.hero-banner h1 {
+  color: var(--brand-yellow);
+  margin: 0;
+}
+
+/* Light Green Pill Nav */
+.main-nav {
+  background-color: var(--light-green);
+  padding: 1rem;
+}
+.nav-links-container {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+}
+.nav-item {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: bold;
+  padding: 0.5rem 1.5rem;
+  border-radius: 20px;
+}
+.nav-item.active {
+  background-color: var(--brand-yellow);
+}
+
+/* Grid Layout for the Food Cards */
+.specials-section {
+  padding: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.specials-grid {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 2rem;
+}
+.specials-card {
+  background-color: var(--card-bg);
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  width: 280px;
+  overflow: hidden;
+}
+.specials-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+.card-content {
+  padding: 1rem;
+}
+
+/* Clean, Simple Footer Layout */
+.site-footer {
+  background-color: #333333;
+  color: #ffffff;
+  padding: 2rem;
+  margin-top: 4rem;
   text-align: center;
 }
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.footer-container {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  max-width: 800px;
+  margin: 0 auto;
+  gap: 1.5rem;
+}
+.footer-container div {
+  text-align: left;
+}
+.footer-container h5 {
+  color: var(--brand-yellow);
+  margin-top: 0;
+}
+.footer-container ul {
+  list-style: none;
+  padding: 0;
+}
+.footer-container a {
+  color: #fff;
+  text-decoration: none;
+}
+.booking-page-wrapper {
+  max-width: 500px;
+  margin: 4rem auto;
+  padding: 2.5rem;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e2e8f0;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.booking-page-title {
+  text-align: center;
+  color: var(--brand-green);
+  font-size: 1.8rem;
+  margin-top: 0;
+  margin-bottom: 2rem;
+  font-weight: 700;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* Modern Form Element Structure */
+.modern-booking-form {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  gap: 1.5rem;
 }
 
-.App-link {
-  color: #61dafb;
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.form-group label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #4a5568;
+}
+
+.modern-booking-form input[type="date"],
+.modern-booking-form input[type="number"],
+.modern-booking-form select {
+  padding: 0.8rem 1rem;
+  font-size: 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #f8fafc;
+  color: var(--text-dark);
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.modern-booking-form input:focus,
+.modern-booking-form select:focus {
+  border-color: var(--brand-green);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(73, 94, 87, 0.15);
+}
+
+/* Polished Submission Action Button */
+.submit-reservation-btn {
+  background-color: var(--brand-yellow);
+  color: var(--text-dark);
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: all 0.2s ease;
+}
+
+.submit-reservation-btn:hover:not(:disabled) {
+  background-color: #e5bf12;
+  transform: translateY(-1px);
+}
+
+.submit-reservation-btn:disabled {
+  background-color: #e2e8f0;
+  color: #94a3b8;
+  cursor: not-allowed;
+  transform: none;
 }
